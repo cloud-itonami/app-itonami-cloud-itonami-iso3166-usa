@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iso3166usamarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa")
+  (:iri-base "https://itonami.cloud/ns/iso3166-usa-market-entry-compliance#")
+
+  (class :iso3166-usa-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-market-entry-compliance/entityId)
+    (:required [:iso3166-usa-market-entry-compliance/entityId :iso3166-usa-market-entry-compliance/legalName :iso3166-usa-market-entry-compliance/einNumber :iso3166-usa-market-entry-compliance/incorporationDate :iso3166-usa-market-entry-compliance/samUei :iso3166-usa-market-entry-compliance/isSmallBusiness :iso3166-usa-market-entry-compliance/naicsCode])
+    (:invariant "The governor must never auto-commit any :filing/submit at any phase; all submissions require explicit human or governor-approved transition.")
+    (:meaning "governor"))
+
+  (class :iso3166-usa-market-entry-compliance/ComplianceFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-market-entry-compliance/filingId)
+    (:required [:iso3166-usa-market-entry-compliance/filingId :iso3166-usa-market-entry-compliance/filingType :iso3166-usa-market-entry-compliance/submissionDate :iso3166-usa-market-entry-compliance/status :iso3166-usa-market-entry-compliance/isAutoCommitted :iso3166-usa-market-entry-compliance/reviewerNotes :iso3166-usa-market-entry-compliance/entityId :iso3166-usa-market-entry-compliance/directiveId])
+    (:invariant "A SAM UEI is considered valid only when confirmed against the live SAM.gov registry; cached or stale UEIs must be re-verified before phase a")
+    (:meaning "validator"))
+
+  (class :iso3166-usa-market-entry-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-market-entry-compliance/phaseId)
+    (:required [:iso3166-usa-market-entry-compliance/phaseId :iso3166-usa-market-entry-compliance/phaseName :iso3166-usa-market-entry-compliance/phaseOrder :iso3166-usa-market-entry-compliance/isTerminal :iso3166-usa-market-entry-compliance/entryCriteria :iso3166-usa-market-entry-compliance/exitCriteria :iso3166-usa-market-entry-compliance/filingId])
+    (:invariant "Phase transitions are permitted only when all exit criteria for the current phase are satisfied and no active governor directive blocks the")
+    (:meaning "guard"))
+
+  (class :iso3166-usa-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-market-entry-compliance/provisionId)
+    (:required [:iso3166-usa-market-entry-compliance/provisionId :iso3166-usa-market-entry-compliance/citation :iso3166-usa-market-entry-compliance/statuteSource :iso3166-usa-market-entry-compliance/isMandatory :iso3166-usa-market-entry-compliance/effectiveDate :iso3166-usa-market-entry-compliance/summaryText :iso3166-usa-market-entry-compliance/phaseId])
+    (:invariant "Every statute provision in the catalog must carry a valid citation, a non-empty source, and an effective date; provisions without these fiel")
+    (:meaning "registry"))
+
+  (class :iso3166-usa-market-entry-compliance/CultureFact
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-market-entry-compliance/factId)
+    (:required [:iso3166-usa-market-entry-compliance/factId :iso3166-usa-market-entry-compliance/category :iso3166-usa-market-entry-compliance/name :iso3166-usa-market-entry-compliance/regionCode :iso3166-usa-market-entry-compliance/isProtected :iso3166-usa-market-entry-compliance/description :iso3166-usa-market-entry-compliance/entityId])
+    (:invariant "Culture facts are scoped to ISO 3166 subdivision codes within the USA country code; facts referencing non-US regions are rejected.")
+    (:meaning "catalog"))
+
+  (class :iso3166-usa-market-entry-compliance/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-market-entry-compliance/directiveId)
+    (:required [:iso3166-usa-market-entry-compliance/directiveId :iso3166-usa-market-entry-compliance/directiveType :iso3166-usa-market-entry-compliance/issuedAt :iso3166-usa-market-entry-compliance/isActive :iso3166-usa-market-entry-compliance/scope :iso3166-usa-market-entry-compliance/rationale])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An instruction or policy directive issued by the market-entry-compliance-governor to control filing behavior, phase transitions, or compliance checks."))
+
+  (relation :iso3166-usa-market-entry-compliance/operatorFiling
+    (:from :iso3166-usa-market-entry-compliance/OperatorEntity)
+    (:to :iso3166-usa-market-entry-compliance/ComplianceFiling)
+    (:foreign-key :iso3166-usa-market-entry-compliance/entityId))
+
+  (relation :iso3166-usa-market-entry-compliance/filingPhase
+    (:from :iso3166-usa-market-entry-compliance/ComplianceFiling)
+    (:to :iso3166-usa-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :iso3166-usa-market-entry-compliance/filingId))
+
+  (relation :iso3166-usa-market-entry-compliance/phaseStatute
+    (:from :iso3166-usa-market-entry-compliance/ProcurementPhase)
+    (:to :iso3166-usa-market-entry-compliance/StatuteProvision)
+    (:foreign-key :iso3166-usa-market-entry-compliance/phaseId))
+
+  (relation :iso3166-usa-market-entry-compliance/governorDirective
+    (:from :iso3166-usa-market-entry-compliance/GovernorDirective)
+    (:to :iso3166-usa-market-entry-compliance/ComplianceFiling)
+    (:foreign-key :iso3166-usa-market-entry-compliance/directiveId))
+
+  (relation :iso3166-usa-market-entry-compliance/operatorCulture
+    (:from :iso3166-usa-market-entry-compliance/OperatorEntity)
+    (:to :iso3166-usa-market-entry-compliance/CultureFact)
+    (:foreign-key :iso3166-usa-market-entry-compliance/entityId))
+
+  (action :iso3166-usa-market-entry-compliance/submit-compliance-filing
+    (:target :iso3166-usa-market-entry-compliance/ComplianceFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new compliance filing record for an operator. Per governance rules, this action must never auto-commit; it sets status to 'submitted' and awaits governor review."))
+
+  (action :iso3166-usa-market-entry-compliance/verify-sam-uei
+    (:target :iso3166-usa-market-entry-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a verification check against the SAM.gov registry for the operator's Unique Entity ID. Updates the samUei property and sets the associated filing to 'verified' or 'rejecte"))
+
+  (action :iso3166-usa-market-entry-compliance/advance-procurement-phase
+    (:target :iso3166-usa-market-entry-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an operator's current procurement phase to the next phase in sequence. Blocked if the governor directive prohibits the transition or if exit criteria are not met."))
+
+  (action :iso3166-usa-market-entry-compliance/register-statute-provision
+    (:target :iso3166-usa-market-entry-compliance/StatuteProvision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new statute provision to the compliance catalog with its citation, source, and mandatory flag. Used during catalog maintenance and regulatory updates."))
+
+  (action :iso3166-usa-market-entry-compliance/issue-governor-directive
+    (:target :iso3166-usa-market-entry-compliance/GovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new governor directive to control filing behavior or phase transitions. Directives can block auto-commits, require additional verification, or escalate for review."))
+
+)
