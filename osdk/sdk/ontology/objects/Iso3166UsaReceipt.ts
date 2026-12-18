@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceFiling } from './ComplianceFiling.js';
+import type { Iso3166UsaSchemeEntry } from './Iso3166UsaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorDirective {
+export namespace Iso3166UsaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'directiveId'
-    | 'directiveType'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'issuedAt'
-    | 'rationale'
-    | 'scope'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedFilings: ComplianceFiling.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveId'
-     */
-    readonly directiveId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveType'
-     */
-    readonly directiveType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace GovernorDirective {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Scope'
+     *   display name: 'RootCid'
      */
-    readonly scope: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace GovernorDirective {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorDirective, GovernorDirective.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaReceipt, Iso3166UsaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorDirective.Props = keyof GovernorDirective.Props,
-  > = $Osdk.Instance<GovernorDirective, OPTIONS, K>;
+    K extends keyof Iso3166UsaReceipt.Props = keyof Iso3166UsaReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorDirective.Props = keyof GovernorDirective.Props,
+    K extends keyof Iso3166UsaReceipt.Props = keyof Iso3166UsaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorDirective extends $ObjectTypeDefinition {
+export interface Iso3166UsaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorDirective';
-  primaryKeyApiName: 'directiveId';
+  apiName: 'Iso3166UsaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorDirective.ObjectSet;
-    props: GovernorDirective.Props;
-    linksType: GovernorDirective.Links;
-    strictProps: GovernorDirective.StrictProps;
-    requiredProps: 'directiveId';
-    apiName: 'GovernorDirective';
-    description: 'An instruction or policy directive issued by the market-entry-compliance-governor to control filing behavior, phase transitions, or compliance checks.';
-    displayName: 'Governor Directive';
+    objectSet: Iso3166UsaReceipt.ObjectSet;
+    props: Iso3166UsaReceipt.Props;
+    linksType: Iso3166UsaReceipt.Links;
+    strictProps: Iso3166UsaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA.';
+    displayName: 'ISO3166-USA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedFilings: $ObjectMetadata.Link<ComplianceFiling, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'directiveId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveId'
-       */
-      directiveId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveType'
-       */
-      directiveType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'ReceiptId'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RepositoryAnchorId'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Scope'
+       *   display name: 'RootCid'
        */
-      scope: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorDirective';
+    rid: 'ri.Iso3166UsaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'directiveId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorDirective = {
+export const Iso3166UsaReceipt = {
   type: 'object',
-  apiName: 'GovernorDirective',
+  apiName: 'Iso3166UsaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'directiveId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorDirective',
+    rid: 'ri.Iso3166UsaReceipt',
   },
-} satisfies GovernorDirective & { internalDoNotUseMetadata: { rid: string } } as GovernorDirective;
+} satisfies Iso3166UsaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaReceipt;
